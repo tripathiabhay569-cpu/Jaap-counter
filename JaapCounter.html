@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Counter</title>
+    <style>
+    body{
+      text-align: center;
+      padding: 10px;
+      margin: 10px;
+    }
+    #container{
+      border: 2px solid black;
+      border-radius: 10px;
+      background-color: lightgreen;
+    }
+      button{
+        border: none;
+        background-color: red;
+        color: white;
+        padding: 10px;
+        font-size: 17px;
+        border-radius: 10px;
+        transition: box-shadow 0.3s,background-color 0.3s,transform 0.5s;
+      }
+      button:hover{
+        transform: scale(1.1);
+        background-color: orange;
+        box-shadow: 0 2px 2px 2px lightyellow;
+      }
+      h2{
+        font-size: 35px;
+      }
+      @media(max-width : 600px){
+        #container{
+          width:100%;
+          height: 40vh;
+        }
+        button{
+          width: 32%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="container">
+    <h1>Jaap Counter App</h1>
+    <h2 id="display"></h2>
+    <button id="inc">Increase</button>
+    <button id="dec">Decrease</button>
+    <button id="res">Reset</button>
+    <p id="mala"></p>
+    </div>
+    <script>
+      let h = document.getElementById("display")
+      let i = document.getElementById("inc")
+      let d = document.getElementById("dec")
+      let r = document.getElementById("res")
+      let c = document.getElementById("mala")
+      let count = 0
+      
+      i.addEventListener("click",function(){
+        count++
+        h.textContent = count
+        let malas = Math.floor(count/108)
+        if(count > 0){
+        h.style.color = "green"
+        if(malas > 0){
+          c.textContent = `You completed ${malas} mala(s)`
+        }
+      }
+      })
+      d.addEventListener("click",function(){
+        count--
+        h.textContent = count
+        if(count < 0){
+        h.style.color = "red"
+      }
+      })
+      r.addEventListener("click",function(){
+        count = 0
+        h.textContent = count
+        if(count === 0){
+        h.style.color = "black"
+      }
+      })
+      
+    </script>
+  </body>
+</html>
